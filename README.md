@@ -17,8 +17,8 @@
 
 1. **Clone the Repository:**
    ```
-   git clone https://github.com/Sh-bharat/Vedio_to_Frames.git
-   cd Vedio_to_Frames
+   git clone https://github.com/xScropy/Video_to_Frames.git
+   cd Video_to_Frames
    ```
 
 2. **Run the Script:**
