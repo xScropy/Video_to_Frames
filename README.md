@@ -1,8 +1,8 @@
-# Vedio_to_Frames.py
+# Video_to_Frames.py
 
 ## Overview
 
-`Vedio_to_Frames.py` is a Python script created by xScropy for extracting frames from a video. This README provides information on the script's requirements and implementation.
+`Video_to_Frames.py` is a Python script created by xScropy for extracting frames from a video. This README provides information on the script's requirements and implementation.
 
 ## Requirements
 
@@ -23,7 +23,7 @@
 
 2. **Run the Script:**
    ```
-   python Vedio_to_Frames.py
+   python Video_to_Frames.py
    ```
 
 3. **Follow the Prompts:**
