@@ -25,33 +25,53 @@
    ```
    python Video_to_Frames.py
    ```
+   Or with a custom FPS:
+   ```
+   python Video_to_Frames.py --fps 30
+   ```
 
 3. **Follow the Prompts:**
    - Enter the path to the input video file.
    - Enter the path to the output directory.
+   - Paths can be entered **with or without surrounding quotes** (e.g., `"C:\path\to\video.mp4"` works fine).
 
 4. **Review Output:**
-   - The script extracts frames from the video at a fixed rate of **24 frames per second**, regardless of the source video's original FPS.
-   - For example, a 10-second video will produce 240 extracted frames.
-   - If the source video's FPS is lower than 24, the script will extract every available frame instead and print a warning.
+   - The script extracts frames from the video at the specified rate (default: **24 frames per second**).
+   - For example, a 10-second video at the default 24 FPS will produce 240 extracted frames.
+   - If the source video's FPS is lower than the target, the script will extract every available frame instead and print a warning.
    - All extracted frames are saved as `.jpg` images in the specified output directory.
 
-## Extraction Rate
+## Command-Line Options
 
-By default, the script extracts frames at **24 FPS**. You can change this by editing the `TARGET_FPS` variable near the top of the script:
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--fps` | Number of frames to extract per second of video | `24` |
 
-```python
-TARGET_FPS = 24  # frames to extract per second of video
-```
-
-## Example
+### Examples
 
 ```bash
-Enter the path to the input video file: path/to/input/video.mp4
-Enter the path to the output directory: path/to/output/directory
-Created output directory: path/to/output/directory
-Saved frame 0 to path/to/output/directory/frame0.jpg
-Saved frame 1 to path/to/output/directory/frame1.jpg
+# Default 24 FPS
+python Video_to_Frames.py
+
+# Extract 1 frame per second
+python Video_to_Frames.py --fps 1
+
+# Extract 60 frames per second
+python Video_to_Frames.py --fps 60
+
+# Extract at a fractional rate (e.g., 0.5 = one frame every 2 seconds)
+python Video_to_Frames.py --fps 0.5
+```
+
+## Example Session
+
+```
+$ python Video_to_Frames.py --fps 30
+Enter the path to the input video file: "C:\Videos\clip.mp4"
+Enter the path to the output directory: "C:\Frames\output"
+Created output directory: C:\Frames\output
+Saved frame 0 to C:\Frames\output\frame0.jpg
+Saved frame 1 to C:\Frames\output\frame1.jpg
 ...
-Done. Extracted 240 frames at 24 fps (source video was 30.00 fps).
+Done. Extracted 300 frames at 30.0 fps (source video was 60.00 fps).
 ```
