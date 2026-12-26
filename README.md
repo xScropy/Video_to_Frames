@@ -1,77 +1,73 @@
-# Video_to_Frames.py
+<p align="center"><img src="docs/banner.png" alt="Video to Frames: turn any video into still images at the rate you choose"></p>
 
-## Overview
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Python%203-444?style=flat-square" alt="Platform: Python 3">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-444?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/xScropy/Video_to_Frames"><img src="https://img.shields.io/github/stars/xScropy/Video_to_Frames?style=flat-square" alt="Stars"></a>
+</p>
 
-`Video_to_Frames.py` is a Python script created by xScropy for extracting frames from a video. This README provides information on the script's requirements and implementation.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#examples">Examples</a>
+</p>
 
-## Requirements
+# Video to Frames
 
-1. **Python:** Ensure Python is installed on your system.
+One small Python script that saves a video as numbered JPG images. Use it for datasets, thumbnails, storyboards, or finding the one perfect frame.
 
-2. **OpenCV:** Install the OpenCV library using the following command:
-    ```
-    pip install opencv-python
-    ```
+<p align="center">
+  <img src="docs/screenshots/frames.png" alt="Twelve frames from a two-second clip at 6 frames a second">
+</p>
+
+<p align="center"><sub>A two-second clip at <code>--fps 6</code> gives 12 images.</sub></p>
+
+## Why this one
+
+- **Pick any rate**, including one frame every few seconds.
+- **Never invents frames.** If you ask for more than the video has, it saves every real frame and tells you.
+- **One file, one dependency.** Easy to read and easy to change.
+
+## Install
+
+```bash
+git clone https://github.com/xScropy/Video_to_Frames.git
+cd Video_to_Frames
+pip install opencv-python
+```
 
 ## Usage
 
-1. **Clone the Repository:**
-   ```
-   git clone https://github.com/xScropy/Video_to_Frames.git
-   cd Video_to_Frames
-   ```
-
-2. **Run the Script:**
-   ```
-   python Video_to_Frames.py
-   ```
-   Or with a custom FPS:
-   ```
-   python Video_to_Frames.py --fps 30
-   ```
-
-3. **Follow the Prompts:**
-   - Enter the path to the input video file.
-   - Enter the path to the output directory.
-   - Paths can be entered **with or without surrounding quotes** (e.g., `"C:\path\to\video.mp4"` works fine).
-
-4. **Review Output:**
-   - The script extracts frames from the video at the specified rate (default: **24 frames per second**).
-   - For example, a 10-second video at the default 24 FPS will produce 240 extracted frames.
-   - If the source video's FPS is lower than the target, the script will extract every available frame instead and print a warning.
-   - All extracted frames are saved as `.jpg` images in the specified output directory.
-
-## Command-Line Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--fps` | Number of frames to extract per second of video | `24` |
-
-### Examples
-
 ```bash
-# Default 24 FPS
-python Video_to_Frames.py
-
-# Extract 1 frame per second
-python Video_to_Frames.py --fps 1
-
-# Extract 60 frames per second
-python Video_to_Frames.py --fps 60
-
-# Extract at a fractional rate (e.g., 0.5 = one frame every 2 seconds)
-python Video_to_Frames.py --fps 0.5
+python Video_to_Frames.py --fps 6
 ```
 
-## Example Session
+It asks for the video and the output folder. Paths work with or without quotes, and the folder is created if it does not exist.
 
-```
-$ python Video_to_Frames.py --fps 30
+```text
 Enter the path to the input video file: "C:\Videos\clip.mp4"
-Enter the path to the output directory: "C:\Frames\output"
-Created output directory: C:\Frames\output
-Saved frame 0 to C:\Frames\output\frame0.jpg
-Saved frame 1 to C:\Frames\output\frame1.jpg
+Enter the path to the output directory: "C:\Frames"
+Created output directory: C:\Frames
+Saved frame 0 to C:\Frames\frame0.jpg
 ...
-Done. Extracted 300 frames at 30.0 fps (source video was 60.00 fps).
+Done. Extracted 12 frames at 6.0 fps (source video was 30.00 fps).
 ```
+
+## Examples
+
+| Command | Result |
+|---|---|
+| `python Video_to_Frames.py` | 24 frames a second, the default |
+| `python Video_to_Frames.py --fps 1` | One frame a second |
+| `python Video_to_Frames.py --fps 0.5` | One frame every two seconds |
+| `python Video_to_Frames.py --fps 60` | Up to 60 a second, if the video has them |
+
+## Contributing
+
+Bug reports and ideas are welcome in [Issues](https://github.com/xScropy/Video_to_Frames/issues). For code, open a pull request that does one thing and says how you tested it.
+
+If this is useful to you, a star helps other people find it.
+
+## License
+
+[MIT](LICENSE) © xScropy
